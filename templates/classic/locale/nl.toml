@@ -8,7 +8,7 @@ invoice_number = "Factuurnummer:"
 installment = "Termijn"
 due_date = "Vervaldatum"
 
-customer_kvk = "KvK-nummer afnemer:"
+customer_coc = "KvK-nummer afnemer:"
 customer_vat = "BTW nummer afnemer:"
 customer_reference = "Opdrachtnummer afnemer:"
 
@@ -30,12 +30,12 @@ iban = "IBAN:"
 bic = "BIC:"
 
 extra_info = "Extra informatie:"
-# Typst-markup; {due} wordt vervangen door de vervaldatum
+# Typst markup; {due} is replaced with the due date
 payment = "Deze factuur gaarne betalen *vóór {due}*. Bij betaling s.v.p. factuurnummer vermelden."
 
 footer_phone = "T:"
 footer_email = "E:"
-footer_kvk = "KvK"
+footer_coc = "KvK"
 footer_vat = "BTW"
 footer_iban = "IBAN"
 footer_bic = "BIC"

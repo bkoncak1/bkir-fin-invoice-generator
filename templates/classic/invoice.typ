@@ -1,23 +1,23 @@
 // Classic invoice template.
 //
-// Gebruik (paden relatief aan --root):
+// Usage (paths relative to --root):
 //   typst compile --root . \
 //     --input seller=examples/seller.toml \
 //     --input invoice=examples/invoice.toml \
-//     [--input theme=pad/naar/theme.toml] \
-//     templates/classic/invoice.typ out/factuur.pdf
+//     [--input theme=path/to/theme.toml] \
+//     templates/classic/invoice.typ out/invoice.pdf
 //
-// Data (seller/invoice), stijl (theme) en teksten (locale) zijn gescheiden,
-// zodat een configurator alleen TOML hoeft aan te passen, niet deze template.
+// Data (seller/invoice), style (theme) and text (locale) are kept separate,
+// so a configurator only has to edit TOML, never this template.
 //
-// De layout volgt een Word-document: regels zonder alinea-afstand, een vaste
-// regelhoogte en lege regels als witruimte. `blank(n)` is n lege regels.
+// The layout mirrors a Word document: no paragraph spacing, a fixed line
+// height and empty lines as whitespace. `blank(n)` inserts n empty lines.
 
 // ---------------------------------------------------------------- inputs
 
 #let input-path(key) = {
-  assert(key in sys.inputs, message: "ontbrekende input: --input " + key + "=<pad>")
-  // Windows: backslashes en "./" accepteren; Typst-paden gebruiken altijd "/"
+  assert(key in sys.inputs, message: "missing input: --input " + key + "=<path>")
+  // Windows: accept backslashes and "./"; Typst paths always use "/"
   let p = sys.inputs.at(key).replace("\\", "/").trim("./", at: start)
   if p.starts-with("/") { p } else { "/" + p }
 }
@@ -61,7 +61,7 @@
   groups.join(L.thousands_sep)
 }
 
-// Getal met vast aantal decimalen, Nederlandse notatie: 2.520,00
+// Number with a fixed number of decimals in locale notation, e.g. 2.520,00
 #let num(v, digits: 2) = {
   let v = calc.round(dec(v), digits: digits)
   let neg = v < decimal("0")
@@ -72,7 +72,7 @@
   if neg { "-" + out } else { out }
 }
 #let money(v) = num(v, digits: 2)
-// Aantallen: geen decimalen als het een heel getal is
+// Quantities: no decimals for whole numbers
 #let qty(v) = {
   let v = dec(v)
   if v == calc.round(v) { num(v, digits: 0) } else { num(v, digits: 2) }
@@ -81,7 +81,7 @@
 #let capitalize(s) = if s == "" { s } else { upper(s.first()) + s.slice(s.first().len()) }
 
 #let sized(size, body) = text(size: size * 1pt, body)
-// n lege regels in de gegeven lettergrootte (Word: lege alinea)
+// n empty lines at the given font size (Word: empty paragraph)
 #let blank(n, size: fs.size) = v(n * size * fs.line_height * 1pt)
 
 // ---------------------------------------------------------------- calculations
@@ -123,7 +123,7 @@
   blank(1, size: fs.sub)
   if opt.footer {
     let ids = (
-      (L.footer_kvk, seller.at("kvk", default: none)),
+      (L.footer_coc, seller.at("coc", default: none)),
       (L.footer_vat, seller.at("vat_id", default: none)),
       (L.footer_iban, seller.at("iban", default: none)),
       (L.footer_bic, seller.at("bic", default: none)),
@@ -162,20 +162,20 @@
   footer: footer,
   footer-descent: 0pt,
 )
-// Word-achtige regels: geen extra afstand tussen regels en alinea's
+// Word-like text: no extra spacing between lines and paragraphs
 #set text(
   font: fs.family,
   size: fs.size * 1pt,
   lang: theme.lang,
   fill: rgb(theme.colors.text),
-  // vaste regelhoogte, onafhankelijk van de font-metrics: zoals Word
+  // fixed line height, independent of font metrics, as in Word
   top-edge: (fs.line_height - 0.21) * 1em,
   bottom-edge: -0.21em,
 )
 #set par(leading: 0pt, spacing: 0pt)
 #set table(inset: (x: lay.cell_padding * 1mm, y: 0pt))
 
-// ---------------------------------------------------------------- sender (rechts)
+// ---------------------------------------------------------------- sender (right)
 
 #{
   let logo = seller.at("logo", default: "").replace("\\", "/").trim("./", at: start)
@@ -186,7 +186,7 @@
     align(right, sized(fs.title, text(weight: "bold", fill: rgb(theme.colors.accent), seller.name)))
   }
   blank(1)
-  // Adresblok tegen de rechtermarge, tekst links uitgelijnd
+  // Address block against the right margin, text left-aligned
   let rows = if has-logo { (seller.name,) } else { () }
   align(right, box(align(left, (rows + seller.address).join(linebreak()))))
 }
@@ -211,7 +211,7 @@
 }
 #blank(1)
 
-// ---------------------------------------------------------------- factuurgegevens (rechts)
+// ---------------------------------------------------------------- invoice details (right)
 
 #{
   let present(rows) = rows.filter(r => r.at(1) != none).map(r => (r.at(0), [#r.at(1)])).flatten()
@@ -222,7 +222,7 @@
     (L.due_date, fmt-date(due)),
   ))
   let ids = present((
-    (L.customer_kvk, customer.at("kvk", default: none)),
+    (L.customer_coc, customer.at("coc", default: none)),
     (L.customer_vat, customer.at("vat_id", default: none)),
     (L.customer_reference, invoice.at("reference", default: none)),
   ))
@@ -236,11 +236,11 @@
 }
 #blank(1)
 
-// ---------------------------------------------------------------- diensten
+// ---------------------------------------------------------------- lines
 
 #{
   let head(label, sub) = [*#label* \ #sized(fs.sub, sub)]
-  // Word reserveert per tabelrij ruimte voor de randlijn
+  // Word reserves space for the border on every table row
   v(1pt)
   move(dx: lay.lines_offset * 1mm, table(
     columns: mm(lay.lines_columns),
@@ -275,7 +275,7 @@
   ))
 }
 
-// ---------------------------------------------------------------- totalen
+// ---------------------------------------------------------------- totals
 
 #blank(2)
 #{
@@ -300,7 +300,7 @@
   ))
 }
 
-// ---------------------------------------------------------------- notities
+// ---------------------------------------------------------------- notes
 
 #blank(1)
 #if "notes" in invoice {

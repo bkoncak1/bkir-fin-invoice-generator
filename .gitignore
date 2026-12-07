@@ -1,8 +1,8 @@
-# Privégegevens: echte facturen, afzendergegevens, logo's, bronbestanden
+# Private data: real invoices, seller details, logos, source files
 /private/
 /scratch/
 
-# Gegenereerde output
+# Generated output
 /out/
 *.pdf
 

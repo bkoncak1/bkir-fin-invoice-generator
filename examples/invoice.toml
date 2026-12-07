@@ -1,12 +1,12 @@
-# Voorbeeldfactuur met fictieve gegevens.
+# Example invoice with fictitious data.
 
 number = "VB 26.001.1"
 date = 2026-11-09
-due_days = 30            # of: due_date = 2026-12-09
-installment = 1          # optioneel ("Termijn")
+due_days = 30            # or: due_date = 2026-12-09
+installment = 1          # optional, installment number
 reference = "PO-2026-0042"
 currency = "EUR"
-vat_rate = 21            # standaard BTW-tarief voor regels zonder vat_rate
+vat_rate = 21            # default VAT rate for lines without vat_rate
 
 notes = "24 uur van de 100 uur verbruikt."
 terms = "Op de geleverde diensten is de raamovereenkomst met kenmerk RO-123 (versie 01-01-2026) van toepassing."
@@ -16,7 +16,7 @@ name = "Klant B.V."
 attn = "J. Jansen"
 address = ["Klantlaan 10", "3500 AA Utrecht"]
 phone = "+31 30 000 00 00"
-kvk = "87654321"
+coc = "87654321"
 vat_id = "NL111111111B01"
 
 [[lines]]
@@ -26,7 +26,7 @@ period_from = 2026-10-01
 period_to = 2026-10-31
 quantity = 24
 unit = "uren"
-unit_price = "105.00"    # als string: exacte decimalen
+unit_price = "105.00"    # as a string: exact decimals
 
 [[lines]]
 description = "Ondersteuning buiten kantooruren"
