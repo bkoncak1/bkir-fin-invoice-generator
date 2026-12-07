@@ -2,7 +2,8 @@
 # Keep your real details in /private/ (listed in .gitignore).
 
 name = "Voorbeeld B.V."
-address = ["Voorbeeldstraat 1", "1234 AB Utrecht"]
+# country: ISO 3166-1 alpha-2 code (also used for the e-invoice XML)
+address = { street = "Voorbeeldstraat 1", postal_code = "1234 AB", city = "Utrecht", country = "NL" }
 phone = "+31 (0)30 123 45 67"
 email = "facturen@voorbeeld.nl"
 coc = "12345678"

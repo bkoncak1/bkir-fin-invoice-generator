@@ -1,0 +1,262 @@
+<mxfile host="drawio" version="24.0.0">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1540" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- title + legend -->
+        <mxCell id="title" value="invoice-generator: architecture" style="text;html=1;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-now" value="now (phase 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="26" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-data" value="file / data" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="26" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-later" value="later" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="26" width="110" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Data ============ -->
+        <mxCell id="data" value="Data (TOML, private repo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="240" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="f-seller" value="seller.toml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;company, VAT rates, number pattern&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="f-services" value="services.toml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;catalog: unit, price, VAT category&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="169" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="f-customers" value="customers/&amp;lt;id&amp;gt;.toml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;address, CoC, VAT ID, defaults&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="223" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="f-quotes" value="quotes/&amp;lt;id&amp;gt;.toml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;agreement: contact, PO, terms, rates&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="277" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="f-invoices" value="invoices/&amp;lt;nr&amp;gt;.toml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;draft: quote, installment, lines&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="331" width="200" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci" value="&lt;b&gt;GitHub Actions&lt;/b&gt;&lt;br&gt;build + test on Windows, macOS, Linux&lt;br&gt;release binaries (invoice / invoice.exe)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="440" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============ CLI ============ -->
+        <mxCell id="cli" value="invoice-cli (binary, clap)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c-init" value="&lt;b&gt;init&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;data dir +&lt;br&gt;examples&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="335" y="118" width="100" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c-check" value="&lt;b&gt;check&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;validate data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="445" y="118" width="100" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c-render" value="&lt;b&gt;render&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;draft PDF&lt;br&gt;(preview)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="555" y="118" width="100" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c-issue" value="&lt;b&gt;issue&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;fix number,&lt;br&gt;freeze + archive&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="665" y="118" width="100" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c-list" value="&lt;b&gt;list / status&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;open invoices,&lt;br&gt;hour budget&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="775" y="118" width="100" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Core ============ -->
+        <mxCell id="core" value="invoice-core (library: no UI, no PDF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="320" y="250" width="560" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="m-model" value="&lt;b&gt;model&lt;/b&gt; (serde)&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Seller · Customer · Quote · Service&lt;br&gt;Invoice · Line · VatCategory · Unit&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="288" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-store" value="&lt;b&gt;Store&lt;/b&gt; (trait)&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;load · save · list · next_installment · issue&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="288" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-schema" value="&lt;b&gt;JSON Schema&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;for configurator + editor hints&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="368" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="m-filestore" value="&lt;b&gt;FileStore&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;TOML files&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="368" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="m-sqlite" value="&lt;b&gt;SqliteStore&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;issued invoices,&lt;br&gt;reports&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="368" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="m-resolve" value="&lt;b&gt;resolve&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;customer &amp;lt; quote&lt;br&gt;&amp;lt; invoice &amp;lt; line&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="490" width="115" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-calc" value="&lt;b&gt;calc&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;rust_decimal,&lt;br&gt;VAT per category&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="475" y="490" width="115" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-validate" value="&lt;b&gt;validate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Dutch invoice&lt;br&gt;requirements&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="490" width="115" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-resolved" value="&lt;b&gt;ResolvedInvoice&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;one JSON doc,&lt;br&gt;all values final&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="745" y="490" width="115" height="70" as="geometry" />
+        </mxCell>
+
+
+        <mxCell id="m-ubl" value="&lt;b&gt;ubl&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;e-invoice XML: UBL 2.1 / Peppol BIS 3.0,&lt;br&gt;PDF embedded&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="585" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e-res-ubl" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="m-resolved" target="m-ubl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="802" y="575" />
+              <mxPoint x="870" y="575" />
+              <mxPoint x="870" y="613" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ubl-xml" value="issue: XML" style="labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="m-ubl" target="o-xml">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="735" y="683" />
+              <mxPoint x="1545" y="683" />
+              <mxPoint x="1545" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ Render ============ -->
+        <mxCell id="render" value="invoice-render (Typst as a library)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="940" y="250" width="260" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="r-world" value="&lt;b&gt;Typst World&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;template + JSON + logo in memory&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="960" y="288" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r-fonts" value="&lt;b&gt;fonts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;system fonts + embedded fallback&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="960" y="348" width="220" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r-pdf" value="&lt;b&gt;PDF export&lt;/b&gt; (typst-pdf)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="960" y="402" width="220" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Templates ============ -->
+        <mxCell id="tpl" value="templates/ (built in, or your own)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="940" y="490" width="260" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="t-typ" value="classic/invoice.typ &lt;font style=&quot;font-size:10px&quot;&gt;(layout only)&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="960" y="526" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="t-theme" value="theme.toml &lt;font style=&quot;font-size:10px&quot;&gt;(style, configurator)&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="960" y="568" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="t-locale" value="locale/nl.toml, en.toml &lt;font style=&quot;font-size:10px&quot;&gt;(labels, units)&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="960" y="610" width="220" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Output ============ -->
+        <mxCell id="out" value="Output" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="80" width="260" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o-draft" value="out/&amp;lt;nr&amp;gt;.pdf&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;draft, may be regenerated&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="118" width="220" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o-archive" value="issued/ (archive)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="250" width="230" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="o-pdf" value="&amp;lt;nr&amp;gt;/invoice.pdf&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;as sent to the customer&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="284" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o-xml" value="&amp;lt;nr&amp;gt;/invoice.xml&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;e-invoice (UBL), PDF inside&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="338" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o-json" value="&amp;lt;nr&amp;gt;/invoice.json&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;frozen ResolvedInvoice snapshot&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="392" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o-note" value="immutable, keep 7 years;&lt;br&gt;number can never be reused" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="444" width="200" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Phases ============ -->
+        <mxCell id="phases" value="&lt;b&gt;Phases&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; workspace, model, FileStore, resolve, calc, render, issue, UBL XML&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; check, list/status, en locale, CI releases&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; SQLite, web (WASM), configurator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="545" width="260" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Later ============ -->
+        <mxCell id="later" value="Later" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;verticalAlign=top;fontStyle=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="715" width="880" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="l-web" value="&lt;b&gt;invoice-web&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;core + Typst compiled to WASM,&lt;br&gt;runs in the browser&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="753" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l-config" value="&lt;b&gt;configurator&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;edits theme.toml,&lt;br&gt;live PDF preview&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="753" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l-db" value="&lt;b&gt;SQLite / Postgres&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;multi-user (web)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="753" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l-reports" value="&lt;b&gt;reports&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;hour budget per agreement,&lt;br&gt;revenue, open invoices&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#808080;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="753" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============ Edges ============ -->
+        <mxCell id="e-cli-core" value="calls" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;" edge="1" parent="1" source="cli" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-data-fs" value="reads / writes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;exitX=1;exitY=0.9576;entryX=0;entryY=0.5;" edge="1" parent="1" source="data" target="m-filestore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-fs" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;dashed=0;" edge="1" parent="1" source="m-filestore" target="m-store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-sql" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="m-sqlite" target="m-store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-resolve" value="data" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="m-filestore" target="m-resolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-resolve-calc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="m-resolve" target="m-calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-calc-val" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="m-calc" target="m-validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-val-res" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="m-validate" target="m-resolved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-res-world" value="JSON input" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="m-resolved" target="r-world">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="525" />
+              <mxPoint x="910" y="313" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-tpl-world" value="template" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tpl" target="render">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pdf-draft" value="render" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="r-pdf" target="o-draft">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="422" />
+              <mxPoint x="1230" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-issue-archive" value="issue: PDF + snapshot" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=10;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="c-issue" target="o-pdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="66" />
+              <mxPoint x="1535" y="66" />
+              <mxPoint x="1535" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-web-core" value="reuses core" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#999999;fontColor=#808080;fontSize=10;exitX=0.5;exitY=0;entryX=0.1;entryY=1;" edge="1" parent="1" source="l-web" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-config-theme" value="edits" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#999999;fontColor=#808080;fontSize=10;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="l-config" target="t-theme">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="703" />
+              <mxPoint x="920" y="703" />
+              <mxPoint x="920" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

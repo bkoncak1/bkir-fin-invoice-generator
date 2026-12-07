@@ -1,7 +1,11 @@
 # invoice-generator
 
-Open source invoice generator: invoice data in TOML, layout in a [Typst](https://typst.app) template, output as PDF.
-A Rust CLI is in development.
+Open source invoice generator: invoice data in TOML, layout in a [Typst](https://typst.app) template, output as PDF
+and as an e-invoice (UBL 2.1 / Peppol BIS 3.0 XML). A Rust CLI is in development.
+
+![Architecture](docs/architecture.png)
+
+Architecture: [`docs/architecture.drawio`](docs/architecture.drawio) · E-invoice format: [`docs/e-invoice.md`](docs/e-invoice.md)
 
 ## Quick start
 
@@ -35,7 +39,7 @@ Data is resolved from general to specific; the more specific value wins.
 |---|---|
 | `seller.toml` | your company details and the invoice number pattern |
 | `services.toml` | service catalog: description, unit, unit price, VAT category |
-| `customers/<id>.toml` | a customer: name, address, CoC number, VAT ID, default contact, payment term |
+| `customers/<id>.toml` | a customer: name, structured address, CoC number, VAT ID, default contact, payment term |
 | `quotes/<id>.toml` | a quote/agreement: customer id, contact, purchase order number, terms, agreed rates |
 | `invoices/<number>.toml` | an invoice: quote id, installment number, date and lines |
 
@@ -62,6 +66,9 @@ requires the customer's VAT ID. With mixed categories, each line shows its categ
 | `templates/classic/theme.toml` | style: colors, font, margins, options |
 | `templates/classic/locale/` | labels and number/date notation per language |
 | `examples/` | example seller, services, customer, quote and invoices with fictitious details |
+| `examples/expected/` | expected e-invoice XML for the example invoices |
+| `docs/` | architecture diagram and e-invoice documentation |
+| `schemas/ubl-2.1/` | OASIS UBL 2.1 XSD schemas for validating the e-invoice XML |
 | `private/` | your own details and invoices, listed in `.gitignore` |
 
 ## License

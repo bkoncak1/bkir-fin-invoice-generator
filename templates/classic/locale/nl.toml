@@ -52,3 +52,13 @@ day = ["dag", "dagen"]
 piece = ["stuk", "stuks"]
 month = ["maand", "maanden"]
 km = ["km", "km"]
+
+# Country names for ISO 3166-1 alpha-2 codes; unknown codes are printed as-is
+[countries]
+BE = "België"
+DE = "Duitsland"
+FR = "Frankrijk"
+GB = "Verenigd Koninkrijk"
+LU = "Luxemburg"
+NL = "Nederland"
+US = "Verenigde Staten"

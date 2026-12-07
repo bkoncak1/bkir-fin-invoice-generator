@@ -121,6 +121,16 @@
 #let fmt-date(d, sep: " ") = (str(d.day()), L.months.at(d.month() - 1), str(d.year())).join(sep)
 #let capitalize(s) = if s == "" { s } else { upper(s.first()) + s.slice(s.first().len()) }
 
+// Address as lines: street, "postal_code city", and the country code only
+// when it differs from the seller's country.
+#let address-lines(a) = {
+  let home = seller.address.at("country", default: "NL")
+  let lines = (a.street, a.postal_code + " " + a.city)
+  let country = a.at("country", default: home)
+  if country != home { lines.push(L.at("countries", default: (:)).at(country, default: country)) }
+  lines
+}
+
 #let sized(size, body) = text(size: size * 1pt, body)
 // n empty lines at the given font size (Word: empty paragraph)
 #let blank(n, size: fs.size) = v(n * size * fs.line_height * 1pt)
@@ -215,7 +225,7 @@
       (L.footer_bic, seller.at("bic", default: none)),
     ).filter(r => r.at(1) != none)
     let contact = (
-      seller.address.join(", "),
+      address-lines(seller.address).join(", "),
       "",
       if "phone" in seller { L.footer_phone + " " + seller.phone } else { "" },
       if "email" in seller { L.footer_email + " " + seller.email } else { "" },
@@ -274,7 +284,7 @@
   blank(1)
   // Address block against the right margin, text left-aligned
   let rows = if has-logo { (seller.name,) } else { () }
-  align(right, box(align(left, (rows + seller.address).join(linebreak()))))
+  align(right, box(align(left, (rows + address-lines(seller.address)).join(linebreak()))))
 }
 
 #blank(2)
@@ -291,7 +301,7 @@
 #{
   let rows = (strong(customer.name),)
   if "attn" in customer { rows.push([#L.attn #customer.attn]) }
-  rows += customer.at("address", default: ())
+  if "address" in customer { rows += address-lines(customer.address) }
   if "phone" in customer { rows.push([#L.phone #customer.phone]) }
   rows.join(linebreak())
 }

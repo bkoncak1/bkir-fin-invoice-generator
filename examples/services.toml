@@ -3,8 +3,9 @@
 # A quote can override any field (e.g. an agreed rate), and so can a line.
 #
 #   description  text on the invoice
-#   unit         unit key from the locale: hour, day, piece, month, km
-#                (any other text is printed as-is)
+#   unit         unit key: hour, day, piece, month, km (see docs/e-invoice.md);
+#                any other text is printed as-is and needs a `unit_code`
+#                (UN/ECE Rec 20) for the e-invoice XML
 #   unit_price   price per unit, as a string for exact decimals
 #   vat          VAT category: high, low or reverse_charge (default: high)
 

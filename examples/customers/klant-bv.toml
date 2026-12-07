@@ -4,7 +4,8 @@
 id = "klant-bv"
 name = "Klant B.V."
 attn = "J. Jansen"           # default contact; a quote can set its own `attn`
-address = ["Klantlaan 10", "3500 AA Utrecht"]
+# country: ISO 3166-1 alpha-2 code; printed when it differs from the seller's country
+address = { street = "Klantlaan 10", postal_code = "3500 AA", city = "Utrecht", country = "NL" }
 phone = "+31 30 000 00 00"
 coc = "87654321"
 vat_id = "NL111111111B01"
