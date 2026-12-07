@@ -1,0 +1,12 @@
+# Afzender (je eigen bedrijf). Fictieve voorbeeldgegevens.
+# Zet je echte gegevens in /private/ (staat in .gitignore).
+
+name = "Voorbeeld B.V."
+address = ["Voorbeeldstraat 1", "1234 AB Utrecht"]
+phone = "+31 (0)30 123 45 67"
+email = "facturen@voorbeeld.nl"
+kvk = "12345678"
+vat_id = "NL000000000B01"
+iban = "NL00 BANK 0123 4567 89"
+bic = "BANKNL2A"
+logo = ""   # pad relatief aan --root, bv. "private/logo.png". Leeg = naam als tekst.

@@ -1,0 +1,46 @@
+# Uiterlijk van de "classic" factuur.
+#
+# Dit bestand bevat alleen stijl, geen factuurdata. Een eigen theme hoeft
+# alleen de waarden te bevatten die afwijken: de rest komt uit dit bestand.
+# Maten in mm, lettergroottes in pt, kleuren als hex.
+
+lang = "nl"
+
+[page]
+paper = "a4"
+# bottom = ruimte voor de footer; footer_bottom = afstand onderkant footer tot papierrand
+margin = { top = 24.5, bottom = 43.7, left = 31.75, right = 32.25 }
+
+[font]
+family = ["Verdana"]   # meerdere = fallback-volgorde
+size = 9               # lopende tekst
+sub = 8                # sublabels in tabelkop, tijdvak, paginanummer, naam in footer
+small = 7              # details bij een regel, footer
+title = 18
+line_height = 1.215    # regelafstand als factor van de lettergrootte (Verdana in Word)
+
+[colors]
+text = "#000000"
+accent = "#036C59"     # woordmerk als er geen logo is
+rule = "#BFBFBF"       # lijnen van de dienstentabel
+
+[logo]
+width = 32.3
+
+[layout]
+title_indent = 5                          # inspringing "FACTUUR"
+meta_columns = [48, 34.5]                 # factuurgegevens, rechts uitgelijnd
+lines_columns = [84.9, 17.5, 22.5, 22.5]  # diensten, aantal, prijs, bedrag
+lines_offset = -2.6                       # tabel steekt iets links uit
+cell_padding = 1.9                        # horizontale celmarge
+totals_label_at = 75                      # tabstop labels totalen
+totals_right_at = 145                     # rechter tabstop bedragen
+footer_columns = [57.5, 10.1, 5, 67]
+
+[show]
+logo = true              # logo tonen als de afzender er een heeft
+title_underline = true
+table_rules = true       # rasterlijnen in de dienstentabel
+payment_details = true   # BTW-nr/IBAN/BIC links naast de totalen
+footer = true
+page_numbers = "i"       # nummerformaat ("1", "i", "1 / 1"); leeg = geen paginanummer

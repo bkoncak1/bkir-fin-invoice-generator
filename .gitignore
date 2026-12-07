@@ -1,0 +1,15 @@
+# Privégegevens: echte facturen, afzendergegevens, logo's, bronbestanden
+/private/
+/scratch/
+
+# Gegenereerde output
+/out/
+*.pdf
+
+# Rust
+/target/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
