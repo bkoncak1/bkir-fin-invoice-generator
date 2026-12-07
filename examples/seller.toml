@@ -10,3 +10,13 @@ vat_id = "NL000000000B01"
 iban = "NL00 BANK 0123 4567 89"
 bic = "BANKNL2A"
 logo = ""   # path relative to --root, e.g. "private/logo.png". Empty = name as text.
+
+# Invoice number pattern; {quote} = quote id, {installment} = sequence number
+invoice_number = "{quote}.{installment}"
+
+# VAT rates per category (percent). Lines use `vat = "high" | "low" | "reverse_charge"`;
+# reverse_charge means the customer pays the VAT (0% on the invoice, "BTW verlegd").
+# Extra categories can be added, e.g. zero = 0.
+[vat]
+high = 21
+low = 9

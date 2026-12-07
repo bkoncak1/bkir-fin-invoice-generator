@@ -1,0 +1,33 @@
+# Service catalog: one table per service, keyed by a short id.
+# Invoice lines refer to a service with `service = "<id>"`.
+# A quote can override any field (e.g. an agreed rate), and so can a line.
+#
+#   description  text on the invoice
+#   unit         unit key from the locale: hour, day, piece, month, km
+#                (any other text is printed as-is)
+#   unit_price   price per unit, as a string for exact decimals
+#   vat          VAT category: high, low or reverse_charge (default: high)
+
+[consultant]
+description = "Inzet consultant"
+unit = "hour"
+unit_price = "95.00"
+vat = "high"
+
+[p1-incident]
+description = "P1 storing"
+unit = "hour"
+unit_price = "135.00"
+vat = "high"
+
+[change-small]
+description = "Controle wijziging (kleine PR)"
+unit = "piece"
+unit_price = "75.00"
+vat = "high"
+
+[handbook]
+description = "Handboek beheer en onderhoud"
+unit = "piece"
+unit_price = "45.00"
+vat = "low"

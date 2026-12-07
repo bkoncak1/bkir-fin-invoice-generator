@@ -1,0 +1,11 @@
+# Customer with fictitious data. Quotes refer to it with `customer = "<id>"`.
+# Optional defaults for all agreements with this customer: vat, due_days, currency.
+
+id = "klant-bv"
+name = "Klant B.V."
+attn = "J. Jansen"           # default contact; a quote can set its own `attn`
+address = ["Klantlaan 10", "3500 AA Utrecht"]
+phone = "+31 30 000 00 00"
+coc = "87654321"
+vat_id = "NL111111111B01"
+due_days = 30

@@ -3,12 +3,20 @@
 // Usage (paths relative to --root):
 //   typst compile --root . \
 //     --input seller=examples/seller.toml \
-//     --input invoice=examples/invoice.toml \
+//     --input invoice=examples/invoices/vb-26.001.1.toml \
+//     [--input quote=examples/quotes/vb-26.001.toml] \
+//     [--input customer=examples/customers/klant-bv.toml] \
+//     [--input services=examples/services.toml] \
 //     [--input theme=path/to/theme.toml] \
 //     templates/classic/invoice.typ out/invoice.pdf
 //
 // Data (seller/invoice), style (theme) and text (locale) are kept separate,
 // so a configurator only has to edit TOML, never this template.
+//
+// Data is resolved from general to specific; the more specific value wins:
+//   customer, services (catalog)  <  quote (agreement)  <  invoice
+// The invoice number is built from the quote id and the installment number
+// using the seller's `invoice_number` pattern, unless the invoice sets `number`.
 //
 // The layout mirrors a Word document: no paragraph spacing, a fixed line
 // height and empty lines as whitespace. `blank(n)` inserts n empty lines.
@@ -34,8 +42,41 @@
   out
 }
 
+#let optional-input(key) = if key in sys.inputs { toml(input-path(key)) } else { (:) }
+
 #let seller = toml(input-path("seller"))
-#let invoice = toml(input-path("invoice"))
+#let services = optional-input("services")
+#let quote = optional-input("quote")
+#let customer-file = optional-input("customer")
+#let invoice = {
+  let raw = toml(input-path("invoice"))
+  if "quote" in raw {
+    assert("id" in quote, message: "invoice refers to quote " + raw.quote + ": pass --input quote=<path>")
+    assert(raw.quote == quote.id, message: "invoice refers to quote " + raw.quote + " but quote input is " + quote.id)
+  }
+  // Defaults, from general to specific: customer < quote < invoice
+  let base = (:)
+  for k in ("currency", "vat", "due_days") {
+    if k in customer-file { base.insert(k, customer-file.at(k)) }
+  }
+  for k in ("customer", "attn", "reference", "terms", "currency", "vat", "due_days") {
+    if k in quote { base.insert(k, quote.at(k)) }
+  }
+  let inv = merge(base, raw)
+
+  // `customer` is either an id referring to the customer input, or an inline table
+  let ref = inv.at("customer", default: customer-file.at("id", default: none))
+  assert(ref != none, message: "no customer: set `customer` in the quote or invoice")
+  let cust = if type(ref) == dictionary { ref } else {
+    assert("id" in customer-file, message: "customer " + ref + ": pass --input customer=<path>")
+    assert(ref == customer-file.id, message: "customer is " + ref + " but customer input is " + customer-file.id)
+    customer-file
+  }
+  // Contact person per agreement overrides the customer's default contact
+  if "attn" in inv { cust.insert("attn", inv.attn) }
+  inv.insert("customer", cust)
+  inv
+}
 #let theme = {
   let base = toml("theme.toml")
   if "theme" in sys.inputs { merge(base, toml(input-path("theme"))) } else { base }
@@ -87,24 +128,69 @@
 // ---------------------------------------------------------------- calculations
 
 #let currency = invoice.at("currency", default: "EUR")
-#let default-vat = invoice.at("vat_rate", default: 21)
 #let customer = invoice.customer
 
-#let lines = invoice.lines.map(l => {
+// VAT categories: the seller's rates (Dutch defaults) plus reverse charge,
+// where the customer pays the VAT. The category is taken from, most specific
+// first: the invoice line, the invoice or quote (e.g. reverse charge for a
+// customer), the service, and finally "high".
+#let vat-rates = merge((high: 21, low: 9), seller.at("vat", default: (:)))
+#let vat-order = vat-rates.keys() + ("reverse_charge",)
+
+#let number = if "number" in invoice { invoice.number } else {
+  assert("id" in quote and "installment" in invoice,
+    message: "set `number` in the invoice, or pass a quote (with `id`) and set `installment`")
+  seller.at("invoice_number", default: "{quote}.{installment}")
+    .replace("{quote}", quote.id)
+    .replace("{installment}", str(invoice.installment))
+}
+
+// A line may refer to a service; the quote may override that service's fields
+#let resolve-line(l) = {
+  if "service" not in l { return l }
+  let id = l.service
+  let agreed = quote.at("services", default: (:)).at(id, default: (:))
+  assert(id in services or agreed != (:), message: "unknown service: " + id)
+  merge(merge(services.at(id, default: (:)), agreed), l)
+}
+
+#let lines = invoice.lines.map(raw => {
+  let l = resolve-line(raw)
+  let name = l.at("service", default: l.at("description", default: "?"))
+  for k in ("description", "quantity", "unit", "unit_price") {
+    assert(k in l, message: "line " + name + ": missing `" + k + "`")
+  }
+  let cat = raw.at("vat", default: invoice.at("vat", default: l.at("vat", default: "high")))
+  assert(cat in vat-order, message: "line " + name + ": unknown vat category `" + cat + "`, use one of " + vat-order.join(", "))
   let q = dec(l.quantity)
   let p = dec(l.unit_price)
-  (..l, q: q, p: p, amount: calc.round(q * p, digits: 2), vat: dec(l.at("vat_rate", default: default-vat)))
+  let rate = if cat == "reverse_charge" { decimal("0") } else { dec(vat-rates.at(cat)) }
+  (..l, q: q, p: p, amount: calc.round(q * p, digits: 2), vat-cat: cat, rate: rate)
 })
 #let sum(xs) = xs.fold(decimal("0"), (a, b) => a + b)
 #let net = sum(lines.map(l => l.amount))
-#let vat-rows = lines.map(l => l.vat).dedup().sorted().rev().map(r => {
-  let base = sum(lines.filter(l => l.vat == r).map(l => l.amount))
-  (rate: r, base: base, vat: calc.round(base * r / decimal("100"), digits: 2))
+#let vat-cats = vat-order.filter(c => lines.any(l => l.vat-cat == c))
+#let vat-rows = vat-cats.map(c => {
+  let ls = lines.filter(l => l.vat-cat == c)
+  let base = sum(ls.map(l => l.amount))
+  let rate = ls.first().rate
+  (cat: c, rate: rate, base: base, vat: calc.round(base * rate / decimal("100"), digits: 2))
 })
 #let total = net + sum(vat-rows.map(r => r.vat))
+#if "reverse_charge" in vat-cats {
+  assert("vat_id" in customer, message: "reverse charge requires the customer's vat_id")
+}
+// Mark the category per line when it is not the same for all lines
+#let show-line-vat = vat-cats.len() > 1
 
-#let units = lines.map(l => l.at("unit", default: "")).dedup()
+// Units are keys into the locale (e.g. "hour" -> uur/uren); unknown keys are shown as-is
+#let unit-label(u, q: 2) = {
+  let forms = L.at("units", default: (:)).at(u, default: none)
+  if forms == none { u } else if q == 1 { forms.at(0) } else { forms.at(1) }
+}
+#let units = lines.map(l => l.unit).dedup()
 #let common-unit = if units.len() == 1 { units.first() } else { "" }
+#let vat-label(cat, rate) = if cat == "reverse_charge" { L.vat_reverse_charge } else { num(rate) + "% " + L.vat }
 
 #let due = if "due_date" in invoice {
   invoice.due_date
@@ -150,7 +236,7 @@
   }
 }
 
-#set document(title: L.title + " " + invoice.number, author: seller.name)
+#set document(title: L.title + " " + number, author: seller.name)
 #set page(
   paper: theme.page.paper,
   margin: (
@@ -217,7 +303,7 @@
   let present(rows) = rows.filter(r => r.at(1) != none).map(r => (r.at(0), [#r.at(1)])).flatten()
   let meta = present((
     (L.invoice_date, fmt-date(invoice.date)),
-    (L.invoice_number, invoice.number),
+    (L.invoice_number, number),
     (L.installment, invoice.at("installment", default: none)),
     (L.due_date, fmt-date(due)),
   ))
@@ -249,7 +335,7 @@
     stroke: if opt.table_rules { 0.5pt + rgb(theme.colors.rule) } else { none },
     table.header(
       strong(L.services),
-      head(L.quantity, capitalize(common-unit)),
+      head(L.quantity, capitalize(if common-unit == "" { "" } else { unit-label(common-unit) })),
       head(L.unit_price, L.per_unit),
       head(L.amount, L.line_total),
     ),
@@ -264,7 +350,11 @@
             #L.period_to #fmt-date(l.period_to, sep: "-")
           ]
         }
-        (desc, qty(l.q), money(l.p), money(l.amount))
+        if show-line-vat { desc += [\ #sized(fs.small, vat-label(l.vat-cat, l.rate))] }
+        let q = if common-unit == "" {
+          [#qty(l.q) \ #sized(fs.sub, unit-label(l.unit, q: l.q))]
+        } else { qty(l.q) }
+        (desc, q, money(l.p), money(l.amount))
       })
       .flatten(),
     ..([], [], [], []).map(c => blank(1)),
@@ -287,7 +377,7 @@
     ).filter(r => r.at(1) not in (none, "")).map(r => r.at(0) + " " + r.at(1))
   } else { () }
   let totals = ((L.net, money(net)),)
-  for r in vat-rows { totals.push((num(r.rate) + "% " + L.vat, money(r.vat))) }
+  for r in vat-rows { totals.push((vat-label(r.cat, r.rate), money(r.vat))) }
   totals.push((strong(L.total_due + " " + currency + ":"), strong(money(total))))
   box(width: lay.totals_right_at * 1mm, grid(
     columns: (lay.totals_label_at * 1mm, 1fr, auto),

@@ -24,6 +24,7 @@ subtotal = "Subtotaal"
 
 net = "Netto factuurbedrag"
 vat = "BTW"
+vat_reverse_charge = "BTW verlegd"
 total_due = "Te betalen in"
 vat_id = "BTW nr:"
 iban = "IBAN:"
@@ -43,3 +44,11 @@ footer_bic = "BIC"
 months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
 decimal_sep = ","
 thousands_sep = "."
+
+# Units: key = unit used in services/lines, value = [singular, plural]
+[units]
+hour = ["uur", "uren"]
+day = ["dag", "dagen"]
+piece = ["stuk", "stuks"]
+month = ["maand", "maanden"]
+km = ["km", "km"]
