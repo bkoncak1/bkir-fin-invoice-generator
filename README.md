@@ -122,6 +122,14 @@ at your option.
 Copyright stays with the author. You may use, copy, modify and redistribute the code under the terms of either
 license.
 
+### No warranty
+
+This software is provided "as is", without warranty of any kind, as stated in both licenses. You are responsible
+for the invoices you send: check every invoice before issuing it, including amounts, VAT rates and categories, and
+whether it meets the legal requirements that apply to you. The author is not liable for incorrect invoices, tax
+assessments, fines or any other damage resulting from the use of this software. This software and its documentation
+are not tax or legal advice.
+
 ### Contributions
 
 This project is open source, but not open contribution: pull requests are not accepted. Issues with bug reports,
