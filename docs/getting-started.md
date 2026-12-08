@@ -177,7 +177,8 @@ invoice render sn-26.001.1          # out/SN 26.001.1.pdf
 invoice render sn-26.001.1 --xml    # also the e-invoice XML
 ```
 
-**Issue** the invoice when it is right:
+**Issue** the invoice when it is right. Always look at the draft first: the tool calculates, but you are responsible
+for what the invoice says.
 
 ```console
 $ invoice issue sn-26.001.1

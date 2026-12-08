@@ -1,6 +1,6 @@
 # Contributing
 
-This project is **open source, but not open contribution**, like [SQLite](https://sqlite.org/copyright.html).
+This project is **open source, but not open contribution**.
 
 - **Pull requests are not accepted.** Every line of code in this repository is written by its author, so the
   copyright stays in one hand and the project can be relicensed or maintained without asking anyone.
