@@ -4,6 +4,9 @@
 
 # Generated output
 /out/
+/examples/out/
+/examples/issued/
+/examples/invoice.json
 *.pdf
 
 # Rust

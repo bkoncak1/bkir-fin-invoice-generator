@@ -1,7 +1,8 @@
 # invoice-generator
 
 Open source invoice generator: invoice data in TOML, layout in a [Typst](https://typst.app) template, output as PDF
-and as an e-invoice (UBL 2.1 / Peppol BIS 3.0 XML). A Rust CLI is in development.
+and as an e-invoice (UBL 2.1 / Peppol BIS 3.0 XML). One binary, no other tools needed; runs on Windows, macOS and
+Linux.
 
 ![Architecture](docs/architecture.png)
 
@@ -9,27 +10,41 @@ Architecture: [`docs/architecture.drawio`](docs/architecture.drawio) · E-invoic
 
 ## Quick start
 
-Requires the [Typst CLI](https://github.com/typst/typst).
-
-- macOS: `brew install typst`
-- Windows: `winget install --id Typst.Typst`
-- Linux / other: see the [installation instructions](https://github.com/typst/typst#installation)
-
-The default theme uses Verdana (installed by default on Windows and macOS). If the font is missing, Typst falls back
-to a built-in font. Paths may use `/` or `\`.
+Requires [Rust](https://rustup.rs) to build (release binaries will follow).
 
 ```sh
-typst compile --root . \
-  --input seller=examples/seller.toml \
-  --input services=examples/services.toml \
-  --input customer=examples/customers/klant-bv.toml \
-  --input quote=examples/quotes/vb-26.001.toml \
-  --input invoice=examples/invoices/vb-26.001.1.toml \
-  templates/classic/invoice.typ out/example.pdf
+cargo install --path crates/invoice-cli      # installs `invoice`
+
+invoice --data examples check vb-26.001.1 vb-26.001.2
+invoice --data examples render vb-26.001.1 --xml   # out/VB 26.001.1.pdf + .xml
+invoice --data examples issue vb-26.001.1          # examples/issued/VB 26.001.1/
 ```
 
-Optionally pass your own theme: `--input theme=path/to/theme.toml`. It only needs the values that differ from
-`templates/classic/theme.toml`.
+Or without installing: `cargo run -p invoice-cli -- --data examples render vb-26.001.1`.
+
+| Command | Does |
+|---|---|
+| `check <invoice>...` | resolve, validate and build the e-invoice XML without writing anything |
+| `render <invoice>` | draft PDF in `out/`; `--xml` also writes the e-invoice, `--png` writes previews |
+| `issue <invoice>` | final PDF, e-invoice XML (PDF embedded) and JSON snapshot in `<data>/issued/<number>/`; an issued number is never overwritten |
+| `resolve <invoice>` | print the resolved invoice as JSON, exactly as the template receives it |
+
+`<invoice>` is a path or a name in `<data>/invoices/`. The data directory comes from `--data`, the `INVOICE_DATA`
+environment variable, or the current directory. A `theme.toml` in the data directory (or `--theme <file>`)
+overrides values of the template's theme.
+
+The default theme uses Verdana (installed by default on Windows and macOS); without it, a built-in font is used.
+
+### Working on the template
+
+The template only lays out a resolved invoice. To edit it with live preview using the
+[Typst CLI](https://github.com/typst/typst):
+
+```sh
+invoice --data examples resolve vb-26.001.1 > examples/invoice.json
+typst watch --root . --input data=/examples/invoice.json --input assets=/examples \
+  templates/classic/invoice.typ preview.pdf
+```
 
 ## Data model
 
@@ -37,7 +52,7 @@ Data is resolved from general to specific; the more specific value wins.
 
 | File | Contains |
 |---|---|
-| `seller.toml` | your company details and the invoice number pattern |
+| `seller.toml` | your company details, logo (path relative to the data directory), VAT rates, invoice number pattern |
 | `services.toml` | service catalog: description, unit, unit price, VAT category |
 | `customers/<id>.toml` | a customer: name, structured address, CoC number, VAT ID, default contact, payment term |
 | `quotes/<id>.toml` | a quote/agreement: customer id, contact, purchase order number, terms, agreed rates |
@@ -62,7 +77,10 @@ requires the customer's VAT ID. With mixed categories, each line shows its categ
 
 | Path | Contents |
 |---|---|
-| `templates/classic/invoice.typ` | layout |
+| `crates/invoice-core/` | data model, resolution, VAT calculation, UBL export (library) |
+| `crates/invoice-render/` | Typst as a library: PDF and PNG output (library) |
+| `crates/invoice-cli/` | the `invoice` command |
+| `templates/classic/invoice.typ` | layout; embedded in the binary |
 | `templates/classic/theme.toml` | style: colors, font, margins, options |
 | `templates/classic/locale/` | labels and number/date notation per language |
 | `examples/` | example seller, services, customer, quote and invoices with fictitious details |
