@@ -8,7 +8,7 @@ Linux.
 
 ## Why
 
-For my first assignment as a developer, it took me three months to produce the invoice. I want to be in control
+For my first assignment as a developer, it took me three months to produce an invoice. I wanted to be in control
 of my own invoices, without buying a software package just to generate them. This tool is the result, and it is
 my first creation.
 
@@ -109,11 +109,6 @@ a quantity; the rest comes from the quote and the catalog. Every field: [referen
 | `schemas/ubl-2.1/` | OASIS UBL 2.1 XSD schemas for validating the e-invoice XML |
 | `private/` | your own details and invoices, listed in `.gitignore` |
 
-## Status
-
-Working: the `invoice` CLI with `check`, `render`, `issue` and `resolve`, the classic template and Dutch
-locale. Planned: release binaries and CI on Windows, macOS and Linux, Peppol/EN 16931 rule validation, an English
-locale, an overview of issued invoices and hour budgets, and later a website with a template configurator.
 
 ## License
 
@@ -124,7 +119,10 @@ Licensed under either of
 
 at your option.
 
-### Contribution
+Copyright stays with the author. You may use, copy, modify and redistribute the code under the terms of either
+license.
 
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you,
-as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+### Contributions
+
+This project is open source, but not open contribution: pull requests are not accepted. Issues with bug reports,
+questions and suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
