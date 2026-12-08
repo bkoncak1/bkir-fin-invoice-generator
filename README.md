@@ -4,9 +4,40 @@ Open source invoice generator: invoice data in TOML, layout in a [Typst](https:/
 and as an e-invoice (UBL 2.1 / Peppol BIS 3.0 XML). One binary, no other tools needed; runs on Windows, macOS and
 Linux.
 
-![Architecture](docs/architecture.png)
+<p align="center"><img src="docs/example.png" alt="Example invoice" width="480"></p>
+
+## Why
+
+For my first assignment as a developer, it took me three months to produce the invoice. I want to be in control
+of my own invoices, without buying a software package just to generate them. This tool is the result, and it is
+my first creation.
+
+Its predecessor was written in Python. This project rebuilds it in Rust, as a way to learn Rust and to compare the
+two, developed together with [Claude](https://claude.com/claude-code).
+
+The principles:
+
+- **Your data, your files.** Seller, customers, quotes and invoices are plain TOML files you can read, edit and keep
+  in version control. Nothing is stored online.
+- **Correct by construction.** Totals, VAT per category and rounding are calculated once, in one place, and tested.
+  An issued invoice is frozen and can never be overwritten.
+- **Looks like your own invoice.** The layout is a Typst template with a separate theme, so you can make it match
+  the invoice you already send.
+- **Ready for e-invoicing.** Every invoice can also be exported as a standard UBL XML file with the PDF embedded,
+  which accounting software can read directly.
+
+## Features
+
+- PDF invoices from a template, pixel-for-pixel reproducible
+- Service catalog with units (hours, days, pieces, ...) and VAT categories (high, low, reverse charge)
+- Customers and quotes in separate files; invoice numbers derived from quote and installment (`VB 26.001.3`)
+- E-invoice XML (UBL 2.1 / Peppol BIS 3.0), valid against the OASIS schemas
+- Validation before issuing: missing VAT IDs, addresses or due dates are caught early
+- Single self-contained binary: template and fonts are embedded
 
 Architecture: [`docs/architecture.drawio`](docs/architecture.drawio) · E-invoice format: [`docs/e-invoice.md`](docs/e-invoice.md)
+
+![Architecture](docs/architecture.png)
 
 ## Quick start
 
@@ -59,7 +90,7 @@ Data is resolved from general to specific; the more specific value wins.
 | `invoices/<number>.toml` | an invoice: quote id, installment number, date and lines |
 
 The invoice number is built from the quote id and the installment number with the pattern
-`invoice_number = "{quote}.{installment}"`: quote `SRSL 26.005`, installment `3` gives `SRSL 26.005.3`.
+`invoice_number = "{quote}.{installment}"`: quote `VB 26.001`, installment `3` gives `VB 26.001.3`.
 An invoice line refers to a service (`service = "p1-incident"`) and only needs a quantity; any field can be
 overridden per quote or per line. A quote refers to a customer (`customer = "klant-bv"`) and can set its own contact
 person (`attn`) per agreement. `customer`, `quote` and `services` are optional: an invoice can also contain everything
@@ -85,9 +116,15 @@ requires the customer's VAT ID. With mixed categories, each line shows its categ
 | `templates/classic/locale/` | labels and number/date notation per language |
 | `examples/` | example seller, services, customer, quote and invoices with fictitious details |
 | `examples/expected/` | expected e-invoice XML for the example invoices |
-| `docs/` | architecture diagram and e-invoice documentation |
+| `docs/` | architecture diagram, example invoice and e-invoice documentation |
 | `schemas/ubl-2.1/` | OASIS UBL 2.1 XSD schemas for validating the e-invoice XML |
 | `private/` | your own details and invoices, listed in `.gitignore` |
+
+## Status
+
+Working: the `invoice` CLI with `check`, `render`, `issue` and `resolve`, the classic template and Dutch
+locale. Planned: release binaries and CI on Windows, macOS and Linux, Peppol/EN 16931 rule validation, an English
+locale, an overview of issued invoices and hour budgets, and later a website with a template configurator.
 
 ## License
 
