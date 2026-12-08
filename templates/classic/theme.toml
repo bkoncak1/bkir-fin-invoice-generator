@@ -1,0 +1,46 @@
+# Appearance of the "classic" invoice.
+#
+# This file holds style only, no invoice data. A custom theme only needs the
+# values that differ; everything else is taken from this file.
+# Sizes in mm, font sizes in pt, colors as hex.
+
+lang = "nl"
+
+[page]
+paper = "a4"
+# bottom = space reserved for the footer
+margin = { top = 24.5, bottom = 43.7, left = 31.75, right = 32.25 }
+
+[font]
+family = ["Verdana"]   # several = fallback order
+size = 9               # body text
+sub = 8                # table header sublabels, period, page number, footer name
+small = 7              # line details, footer
+title = 18
+line_height = 1.215    # line height as a factor of the font size (Verdana in Word)
+
+[colors]
+text = "#000000"
+accent = "#036C59"     # wordmark when there is no logo
+rule = "#BFBFBF"       # lines table borders
+
+[logo]
+width = 32.3
+
+[layout]
+title_indent = 5                          # indent of the title
+meta_columns = [48, 34.5]                 # invoice details, right-aligned
+lines_columns = [84.9, 17.5, 22.5, 22.5]  # description, quantity, price, amount
+lines_offset = -2.6                       # table sticks out slightly to the left
+cell_padding = 1.9                        # horizontal cell padding
+totals_label_at = 75                      # tab stop for total labels
+totals_right_at = 145                     # right tab stop for amounts
+footer_columns = [57.5, 10.1, 5, 67]
+
+[show]
+logo = true              # show logo if the seller has one
+title_underline = true
+table_rules = true       # grid lines in the lines table
+payment_details = true   # VAT ID/IBAN/BIC left of the totals
+footer = true
+page_numbers = "i"       # number format ("1", "i", "1 / 1"); empty = no page number

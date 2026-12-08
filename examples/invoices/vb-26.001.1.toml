@@ -1,0 +1,34 @@
+# Example invoice with fictitious data.
+# Invoice number = quote id + installment, here "VB 26.001.1"
+# (pattern: `invoice_number` in seller.toml). Set `number` to override.
+
+quote = "VB 26.001"
+installment = 1
+date = 2026-11-09
+# due_date = 2026-12-09   # optional; otherwise date + due_days from the quote
+# vat = "reverse_charge"  # optional; default VAT category for all lines
+
+notes = "24 uur van de 100 uur verbruikt."
+
+# Each line needs a quantity; the unit, price and VAT category come from the
+# service, and can be overridden here (e.g. unit = "day").
+
+[[lines]]
+service = "consultant"
+details = "Migratie applicatieservers"
+period_from = 2026-10-01
+period_to = 2026-10-31
+quantity = 24
+
+[[lines]]
+service = "p1-incident"
+details = "Uitval productieserver 14-10-2026"
+quantity = 3
+
+[[lines]]
+service = "change-small"
+quantity = 4
+
+[[lines]]
+service = "handbook"
+quantity = 1

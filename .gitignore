@@ -1,0 +1,18 @@
+# Private data: real invoices, seller details, logos, source files
+/private/
+/scratch/
+
+# Generated output
+/out/
+/examples/out/
+/examples/issued/
+/examples/invoice.json
+*.pdf
+
+# Rust
+/target/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

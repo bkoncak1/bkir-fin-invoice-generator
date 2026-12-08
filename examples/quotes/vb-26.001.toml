@@ -1,0 +1,13 @@
+# Quote / agreement with fictitious data. Invoices that refer to this quote
+# inherit the customer, contact, reference, terms and payment term from it.
+
+id = "VB 26.001"
+customer = "klant-bv"        # id of a file in customers/
+attn = "P. de Vries"         # contact for this agreement (overrides the customer's)
+reference = "PO-2026-0042"   # customer's purchase order number
+terms = "Op de geleverde diensten is de raamovereenkomst met kenmerk RO-123 (versie 01-01-2026) van toepassing."
+
+# Agreed rates and texts for this agreement; override the service catalog
+[services.consultant]
+description = "Inzet consultant te Utrecht"
+unit_price = "105.00"

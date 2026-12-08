@@ -1,0 +1,64 @@
+title = "Factuur"
+bill_to = "afgenomen door:"
+attn = "t.a.v."
+phone = "Telefoon"
+
+invoice_date = "Factuurdatum:"
+invoice_number = "Factuurnummer:"
+installment = "Termijn"
+due_date = "Vervaldatum"
+
+customer_coc = "KvK-nummer afnemer:"
+customer_vat = "BTW nummer afnemer:"
+customer_reference = "Opdrachtnummer afnemer:"
+
+services = "Diensten"
+quantity = "Aantal"
+unit_price = "Prijs"
+per_unit = "Per eenheid"
+amount = "Bedrag"
+line_total = "Totaal"
+period_from = "Tijdvak van:"
+period_to = "Tijdvak tot:"
+subtotal = "Subtotaal"
+
+net = "Netto factuurbedrag"
+vat = "BTW"
+vat_reverse_charge = "BTW verlegd"
+total_due = "Te betalen in"
+vat_id = "BTW nr:"
+iban = "IBAN:"
+bic = "BIC:"
+
+extra_info = "Extra informatie:"
+# Typst markup; {due} is replaced with the due date
+payment = "Deze factuur gaarne betalen *vóór {due}*. Bij betaling s.v.p. factuurnummer vermelden."
+
+footer_phone = "T:"
+footer_email = "E:"
+footer_coc = "KvK"
+footer_vat = "BTW"
+footer_iban = "IBAN"
+footer_bic = "BIC"
+
+months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
+decimal_sep = ","
+thousands_sep = "."
+
+# Units: key = unit used in services/lines, value = [singular, plural]
+[units]
+hour = ["uur", "uren"]
+day = ["dag", "dagen"]
+piece = ["stuk", "stuks"]
+month = ["maand", "maanden"]
+km = ["km", "km"]
+
+# Country names for ISO 3166-1 alpha-2 codes; unknown codes are printed as-is
+[countries]
+BE = "België"
+DE = "Duitsland"
+FR = "Frankrijk"
+GB = "Verenigd Koninkrijk"
+LU = "Luxemburg"
+NL = "Nederland"
+US = "Verenigde Staten"
